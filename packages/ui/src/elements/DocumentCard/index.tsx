@@ -38,6 +38,36 @@ export const DocumentCard: React.FC<DocumentCardProps> = ({
   const router = useRouter()
   const { t } = useTranslation()
   const selectionStatusID = React.useId()
+  const thumbnailRef = React.useRef<HTMLImageElement | null>(null)
+  const thumbnailSrc = thumbnail?.src
+  const [failedThumbnailSrc, setFailedThumbnailSrc] = React.useState<string | undefined>()
+  const thumbnailFailed = Boolean(thumbnailSrc && failedThumbnailSrc === thumbnailSrc)
+
+  const handleThumbnailError = () => {
+    setFailedThumbnailSrc(thumbnailSrc)
+  }
+
+  // Client components still SSR. An <img> can finish (and fail) before hydration attaches onError.
+  React.useLayoutEffect(() => {
+    const img = thumbnailRef.current
+
+    if (!img || !thumbnailSrc || !img.complete) {
+      return
+    }
+
+    let cancelled = false
+
+    // Use decode() instead of naturalWidth === 0 so SVGs without intrinsic size stay visible.
+    void img.decode().catch(() => {
+      if (!cancelled) {
+        setFailedThumbnailSrc(thumbnailSrc)
+      }
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [thumbnailSrc])
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (!onSelect || event.detail === 0) {
@@ -111,12 +141,14 @@ export const DocumentCard: React.FC<DocumentCardProps> = ({
         .filter(Boolean)
         .join(' ')}
     >
-      {thumbnail ? (
+      {thumbnail && !thumbnailFailed ? (
         <img
           alt={thumbnail.alt || ''}
           className={`${baseClass}__thumbnail`}
           decoding="async"
           loading={thumbnail.loading}
+          onError={handleThumbnailError}
+          ref={thumbnailRef}
           src={thumbnail.src}
         />
       ) : (
