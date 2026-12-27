@@ -38,6 +38,20 @@ export const DocumentCard: React.FC<DocumentCardProps> = ({
   const router = useRouter()
   const { t } = useTranslation()
   const selectionStatusID = React.useId()
+  const thumbnailSrc = thumbnail?.src
+  const [failedThumbnailSrc, setFailedThumbnailSrc] = React.useState<string | undefined>()
+  const thumbnailFailed = Boolean(thumbnailSrc && failedThumbnailSrc === thumbnailSrc)
+
+  const handleThumbnailError = () => {
+    setFailedThumbnailSrc(thumbnailSrc)
+  }
+
+  const handleThumbnailLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
+    // Some non-image URLs (e.g. PDF/MP4) finish loading with naturalWidth 0 instead of erroring.
+    if (event.currentTarget.naturalWidth === 0) {
+      setFailedThumbnailSrc(thumbnailSrc)
+    }
+  }
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (!onSelect || event.detail === 0) {
@@ -111,12 +125,14 @@ export const DocumentCard: React.FC<DocumentCardProps> = ({
         .filter(Boolean)
         .join(' ')}
     >
-      {thumbnail ? (
+      {thumbnail && !thumbnailFailed ? (
         <img
           alt={thumbnail.alt || ''}
           className={`${baseClass}__thumbnail`}
           decoding="async"
           loading={thumbnail.loading}
+          onError={handleThumbnailError}
+          onLoad={handleThumbnailLoad}
           src={thumbnail.src}
         />
       ) : (
