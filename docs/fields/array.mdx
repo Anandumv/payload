@@ -92,11 +92,12 @@ export const MyArrayField: Field = {
 
 The Array Field inherits all of the default admin options from the base [Field Admin Config](./overview#admin-options), plus the following additional options:
 
-| Option                    | Description                                                                         |
-| ------------------------- | ----------------------------------------------------------------------------------- |
-| **`initCollapsed`**       | Set the initial collapsed state                                                     |
-| **`components.RowLabel`** | React component to be rendered as the label on the array row. [Example](#row-label) |
-| **`isSortable`**          | Disable order sorting by setting this value to `false`                              |
+| Option                      | Description                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------- |
+| **`initCollapsed`**         | Set the initial collapsed state                                                                   |
+| **`components.RowLabel`**   | React component to be rendered as the label on the array row. [Example](#row-label)               |
+| **`components.RowActions`** | React component to be rendered in the array row `...` menu, above Remove. [Example](#row-actions) |
+| **`isSortable`**            | Disable order sorting by setting this value to `false`                                            |
 
 ## Example
 
@@ -243,3 +244,35 @@ export const ArrayRowLabel = () => {
   return <div>Custom Label: {customLabel}</div>
 }
 ```
+
+### Row Actions
+
+```tsx
+'use client'
+
+import type { ArrayRowActionsClientProps } from 'payload'
+
+import { PopupList, useRowActions } from '@payloadcms/ui'
+
+export const ArrayRowActions = ({
+  close,
+  path,
+  rowIndex,
+}: ArrayRowActionsClientProps) => {
+  const { close: closeFromContext } = useRowActions()
+
+  return (
+    <PopupList.Button
+      onClick={() => {
+        // Perform the row action, then close the menu.
+        close?.()
+        closeFromContext()
+      }}
+    >
+      Hide row {rowIndex + 1} ({path})
+    </PopupList.Button>
+  )
+}
+```
+
+`admin.components.RowActions` receives `path`, `parentPath`, `rowIndex`, and `close`. Render each action with `PopupList.Button` so it stays in the row menu.

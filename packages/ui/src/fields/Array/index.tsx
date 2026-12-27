@@ -468,6 +468,7 @@ export const ArrayFieldComponent: React.FC<ArrayFieldClientProps> = (props) => {
                     {...draggableSortableItemProps}
                     addRow={addRow}
                     copyRow={copyRow}
+                    CustomRowActions={rows?.[i]?.customComponents?.RowActions}
                     CustomRowLabel={rows?.[i]?.customComponents?.RowLabel}
                     duplicateRow={duplicateRow}
                     errorCount={rowErrorCount}

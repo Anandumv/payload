@@ -152,9 +152,9 @@ export function fieldReducer(state: FormState, action: FieldAction): FormState {
         newRow.id = newRowID
       }
 
-      if (newRows[rowIndex]?.customComponents?.RowLabel) {
+      if (newRows[rowIndex]?.customComponents) {
         newRow.customComponents = {
-          RowLabel: newRows[rowIndex].customComponents.RowLabel,
+          ...newRows[rowIndex].customComponents,
         }
       }
 

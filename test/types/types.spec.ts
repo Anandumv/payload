@@ -4,9 +4,13 @@ import type { fieldSchemasToFormState } from '@payloadcms/ui/forms/fieldSchemasT
 import type {
   Access,
   ArrayField,
+  ArrayRowActionsClientProps,
+  ArrayRowActionsServerProps,
   AuthenticatedUser,
   BeforeValidateOperation,
   Block,
+  BlockRowActionsClientProps,
+  BlockRowActionsServerProps,
   BlockRowLabelClientProps,
   BlockRowLabelServerProps,
   BlocksField,
@@ -323,12 +327,16 @@ describe('Types testing', () => {
       const BlocksServerLabel: FC<BlocksFieldLabelServerProps> = () => null
       const TextClientDiff: FC<TextFieldDiffClientProps> = () => null
       const BlockServerRowLabel: FC<BlockRowLabelServerProps> = () => null
+      const ArrayServerRowActions: FC<ArrayRowActionsServerProps> = () => null
+      const BlockServerRowActions: FC<BlockRowActionsServerProps> = () => null
 
       expect(GenericClientField).type.toBe<FC<FieldClientProps>>()
       expect(GenericServerError).type.toBe<FC<FieldErrorServerProps<TextField>>>()
       expect(BlocksServerLabel).type.toBe<FC<BlocksFieldLabelServerProps>>()
       expect(TextClientDiff).type.toBe<FC<TextFieldDiffClientProps>>()
       expect(BlockServerRowLabel).type.toBe<FC<BlockRowLabelServerProps>>()
+      expect(ArrayServerRowActions).type.toBe<FC<ArrayRowActionsServerProps>>()
+      expect(BlockServerRowActions).type.toBe<FC<BlockRowActionsServerProps>>()
       expect<JoinFieldLabelServerProps['clientField']['collection']>().type.toBeAssignableTo<
         CollectionSlug | CollectionSlug[]
       >()
@@ -345,6 +353,15 @@ describe('Types testing', () => {
         NonNullable<NonNullable<TextField['admin']>['components']>['Field']
       >
       type BlockLabel = NonNullable<NonNullable<NonNullable<Block['admin']>['components']>['Label']>
+      type ArrayRowActions = NonNullable<
+        NonNullable<NonNullable<ArrayField['admin']>['components']>['RowActions']
+      >
+      type BlockRowActions = NonNullable<
+        NonNullable<NonNullable<Block['admin']>['components']>['RowActions']
+      >
+      type BlocksFieldRowActions = NonNullable<
+        NonNullable<NonNullable<BlocksField['admin']>['components']>['RowActions']
+      >
 
       expect<
         PayloadServerComponentProps<BlocksLabel>
@@ -360,6 +377,24 @@ describe('Types testing', () => {
       expect<
         PayloadClientComponentProps<BlockLabel>
       >().type.toBeAssignableTo<BlockRowLabelClientProps>()
+      expect<
+        PayloadServerComponentProps<ArrayRowActions>
+      >().type.toBeAssignableTo<ArrayRowActionsServerProps>()
+      expect<
+        PayloadClientComponentProps<ArrayRowActions>
+      >().type.toBeAssignableTo<ArrayRowActionsClientProps>()
+      expect<
+        PayloadServerComponentProps<BlockRowActions>
+      >().type.toBeAssignableTo<BlockRowActionsServerProps>()
+      expect<
+        PayloadClientComponentProps<BlockRowActions>
+      >().type.toBeAssignableTo<BlockRowActionsClientProps>()
+      expect<
+        PayloadServerComponentProps<BlocksFieldRowActions>
+      >().type.toBeAssignableTo<BlockRowActionsServerProps>()
+      expect<
+        PayloadClientComponentProps<BlocksFieldRowActions>
+      >().type.toBeAssignableTo<BlockRowActionsClientProps>()
     })
 
     test('should use props types for field client and server components', () => {

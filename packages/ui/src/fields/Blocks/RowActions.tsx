@@ -17,15 +17,18 @@ export const RowActions: React.FC<{
   readonly blocks: (ClientBlock | string)[]
   readonly blockType: string
   readonly copyRow: (rowIndex: number) => void
+  readonly customRowActions?: React.ReactNode
   readonly duplicateRow: (rowIndex: number, blockType: string) => void
   readonly fields: ClientField[]
   readonly hasMaxRows?: boolean
   readonly isSortable?: boolean
   readonly labels: Labels
   readonly moveRow: (fromIndex: number, toIndex: number) => void
+  readonly parentPath: string
   readonly pasteData: ClipboardPasteEligibilityArgs
   readonly pasteRow: (rowIndex: number) => void
   readonly pasteRowBelow: (rowIndex: number) => void
+  readonly path: string
   readonly removeRow: (rowIndex: number) => void
   readonly rowCount: number
   readonly rowIndex: number
@@ -35,14 +38,17 @@ export const RowActions: React.FC<{
     blocks,
     blockType,
     copyRow,
+    customRowActions,
     duplicateRow,
     hasMaxRows,
     isSortable,
     labels,
     moveRow,
+    parentPath,
     pasteData,
     pasteRow,
     pasteRowBelow,
+    path,
     removeRow,
     rowCount,
     rowIndex,
@@ -78,16 +84,20 @@ export const RowActions: React.FC<{
           setIndexToAdd(index)
           openModal(drawerSlug)
         }}
+        blockType={blockType}
         copyRow={copyRow}
+        customRowActions={customRowActions}
         duplicateRow={() => duplicateRow(rowIndex, blockType)}
         hasMaxRows={hasMaxRows}
         index={rowIndex}
         isSortable={isSortable}
         label={rowLabel}
         moveRow={moveRow}
+        parentPath={parentPath}
         pasteData={pasteData}
         pasteRow={pasteRow}
         pasteRowBelow={pasteRowBelow}
+        path={path}
         removeRow={removeRow}
         rowCount={rowCount}
       />

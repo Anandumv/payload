@@ -63,3 +63,18 @@ export type BlocksFieldErrorClientProps = FieldErrorClientProps<BlocksFieldClien
 export type BlocksFieldDiffServerProps = FieldDiffServerProps<BlocksField, BlocksFieldClient>
 
 export type BlocksFieldDiffClientProps = FieldDiffClientProps<BlocksFieldClient>
+
+type BlockRowActionsBase = {
+  blockType: string
+  parentPath: string
+  path: string
+  rowIndex: number
+}
+
+export type BlockRowActionsClientProps = {
+  close: () => void
+} & BlockRowActionsBase &
+  ClientFieldBase<BlocksFieldClientWithoutType>
+
+export type BlockRowActionsServerProps = BlockRowActionsBase &
+  ServerFieldBase<BlocksField, BlocksFieldClientWithoutType>

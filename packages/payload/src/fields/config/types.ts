@@ -21,6 +21,10 @@ import type {
   ArrayFieldErrorServerProps,
   ArrayFieldLabelClientProps,
   ArrayFieldLabelServerProps,
+  ArrayRowActionsClientProps,
+  ArrayRowActionsServerProps,
+  BlockRowActionsClientProps,
+  BlockRowActionsServerProps,
   BlockRowLabelClientProps,
   BlockRowLabelServerProps,
   BlocksFieldClientProps,
@@ -1367,6 +1371,10 @@ export type ArrayField = {
       beforeInput?: CustomComponent[]
       Error?: PayloadComponent<ArrayFieldErrorServerProps, ArrayFieldErrorClientProps>
       Label?: PayloadComponent<ArrayFieldLabelServerProps, ArrayFieldLabelClientProps>
+      /**
+       * Custom actions rendered in the array row `...` menu, above Remove.
+       */
+      RowActions?: PayloadComponent<ArrayRowActionsServerProps, ArrayRowActionsClientProps>
       RowLabel?: RowLabelComponent
     } & FieldAdmin['components']
     initCollapsed?: boolean
@@ -1515,6 +1523,10 @@ export type Block = {
        */
       Block?: PayloadComponent<any, any>
       Label?: PayloadComponent<BlockRowLabelServerProps, BlockRowLabelClientProps>
+      /**
+       * Custom actions rendered in the block row `...` menu, above Remove.
+       */
+      RowActions?: PayloadComponent<BlockRowActionsServerProps, BlockRowActionsClientProps>
     }
     /** Extension point to add your custom data. Available in server and client. */
     custom?: Record<string, any>
@@ -1604,6 +1616,11 @@ export type BlocksField = {
       beforeInput?: CustomComponent[]
       Error?: PayloadComponent<BlocksFieldErrorServerProps, BlocksFieldErrorClientProps>
       Label?: PayloadComponent<BlocksFieldLabelServerProps, BlocksFieldLabelClientProps>
+      /**
+       * Custom actions rendered in every block row `...` menu, above Remove.
+       * Block-level `admin.components.RowActions` are rendered after these actions.
+       */
+      RowActions?: PayloadComponent<BlockRowActionsServerProps, BlockRowActionsClientProps>
     } & FieldAdmin['components']
     initCollapsed?: boolean
     /**

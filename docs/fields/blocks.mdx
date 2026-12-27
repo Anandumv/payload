@@ -93,10 +93,11 @@ export const MyBlocksField: Field = {
 
 The Blocks Field inherits all of the default admin options from the base [Field Admin Config](./overview#admin-options), plus the following additional options:
 
-| Option              | Description                                            |
-| ------------------- | ------------------------------------------------------ |
-| **`initCollapsed`** | Set the initial collapsed state                        |
-| **`isSortable`**    | Disable order sorting by setting this value to `false` |
+| Option                      | Description                                                                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`initCollapsed`**         | Set the initial collapsed state                                                                                                                   |
+| **`isSortable`**            | Disable order sorting by setting this value to `false`                                                                                            |
+| **`components.RowActions`** | React component to be rendered in every block row `...` menu, above Remove. Block-level `admin.components.RowActions` render after these actions. |
 
 #### Customizing the way your block is rendered in Lexical
 
@@ -210,14 +211,15 @@ _\* An asterisk denotes that a property is required._
 
 Blocks are not fields, so they don’t inherit the base properties shared by all fields (not to be confused with the Blocks Field, documented above, which does). Here are their available admin options:
 
-| Option                 | Description                                                                                                                                                                                                                                                    |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
-| **`components.Block`** | Custom component for replacing the Block, including the header.                                                                                                                                                                                                |
-| **`components.Label`** | Custom component for replacing the Block Label.                                                                                                                                                                                                                |
-| **`disableBlockName`** | Hide the blockName field by setting this value to `true`.                                                                                                                                                                                                      |
-| **`group`**            | Text or localization object used to group this Block in the Blocks Drawer.                                                                                                                                                                                     |
-| **`custom`**           | Extension point for adding custom data (e.g. for plugins)                                                                                                                                                                                                      |
-| **`images`**           | Custom images for the block in different UI contexts. Supports `icon` (20x20px for Lexical menus/toolbars) and `thumbnail` (3:2 ratio for block selection drawer). Each can be a URL string or `{ url, alt }` object. [More details](#block-image-guidelines). |     |
+| Option                      | Description                                                                                                                                                                                                                                                    |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| **`components.Block`**      | Custom component for replacing the Block, including the header.                                                                                                                                                                                                |
+| **`components.Label`**      | Custom component for replacing the Block Label.                                                                                                                                                                                                                |
+| **`components.RowActions`** | Custom actions rendered in the block row `...` menu, above Remove. Can also be set on the Blocks field to add actions for every block.                                                                                                                         |
+| **`disableBlockName`**      | Hide the blockName field by setting this value to `true`.                                                                                                                                                                                                      |
+| **`group`**                 | Text or localization object used to group this Block in the Blocks Drawer.                                                                                                                                                                                     |
+| **`custom`**                | Extension point for adding custom data (e.g. for plugins)                                                                                                                                                                                                      |
+| **`images`**                | Custom images for the block in different UI contexts. Supports `icon` (20x20px for Lexical menus/toolbars) and `thumbnail` (3:2 ratio for block selection drawer). Each can be a URL string or `{ url, alt }` object. [More details](#block-image-guidelines). |     |
 
 ### Block Image Guidelines
 
@@ -332,6 +334,8 @@ Each block stores two pieces of data alongside your fields. The `blockType` iden
 The **label** is shared by all blocks of the same type and is defined in the block config via `label` with a fallback to `slug`. On the other hand, the **blockName** is specific to each block individually. You can hide the editable name with `admin.disableBlockName`.
 
 If you provide `admin.components.Label`, that component replaces both the name and the label in the Admin UI.
+
+To add items to a block row's `...` menu, set `admin.components.RowActions` on the block or on the Blocks field. The component receives `path`, `parentPath`, `rowIndex`, `blockType`, and `close`. Render each action with `PopupList.Button` from `@payloadcms/ui`.
 
 | Property      | Scope      | Source                                     | Visible in UI | Notes                                                                                              |
 | ------------- | ---------- | ------------------------------------------ | ------------- | -------------------------------------------------------------------------------------------------- |
