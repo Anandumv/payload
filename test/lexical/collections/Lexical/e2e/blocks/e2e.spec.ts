@@ -180,6 +180,32 @@ describe('lexicalBlocks', () => {
     await expect(newBlock.locator('#blockName')).toHaveCount(0)
   })
 
+  test('ensure one undo removes a newly inserted block after initial form state resolves', async () => {
+    const { richTextField } = await navigateToLexicalFields()
+    const topLevelBlocks = richTextField.locator(
+      '.LexicalEditorTheme__block:not(.LexicalEditorTheme__block .LexicalEditorTheme__block)',
+    )
+    const initialCount = await topLevelBlocks.count()
+
+    const { newBlock } = await createBlock({
+      richTextField,
+      name: 'No Block Name',
+    })
+
+    await expect(newBlock).toBeVisible()
+    await expect(topLevelBlocks).toHaveCount(initialCount + 1)
+    await expect(newBlock.locator('.shimmer-effect')).toHaveCount(0)
+    // Allow the async initial getFormState write to finish before undoing
+    await wait(500)
+
+    const contentEditable = richTextField.locator('[contenteditable="true"]').first()
+    // Use focus() instead of click() to avoid creating an extra selection undo entry
+    await contentEditable.focus()
+    await page.keyboard.press('ControlOrMeta+Z')
+
+    await expect(topLevelBlocks).toHaveCount(initialCount)
+  })
+
   for (const { blockType, description, sourceField } of [
     { blockType: 'copyPasteBlock', description: 'directly defined', sourceField: 'sourceBlock' },
     { blockType: 'nestedBlock', description: 'referenced', sourceField: 'sourceReference' },
