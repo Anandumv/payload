@@ -23,7 +23,7 @@ import {
   useTranslation,
 } from '@payloadcms/ui'
 import { abortAndIgnore } from '@payloadcms/ui/shared'
-import { $getNodeByKey, SKIP_DOM_SELECTION_TAG } from 'lexical'
+import { $getNodeByKey, HISTORY_MERGE_TAG, SKIP_DOM_SELECTION_TAG } from 'lexical'
 
 import './index.css'
 import '../../../../utilities/fieldsDrawer/index.css'
@@ -269,9 +269,11 @@ export const InlineBlockComponent: React.FC<InlineBlockComponentProps<InlineBloc
               node.setFields(newData, true)
             }
           },
-          // Without this, the outer editor's reconciler resets DOM selection
-          // back into its own root, kicking focus out of any nested richText.
-          { tag: SKIP_DOM_SELECTION_TAG },
+          // Merge into the insertion's history entry so one undo removes the
+          // block. Without history-merge, this write is its own entry and the
+          // first undo appears to do nothing. Also skip DOM selection so the
+          // outer editor does not steal focus from nested richText.
+          { tag: [SKIP_DOM_SELECTION_TAG, HISTORY_MERGE_TAG] },
         )
 
         setInitialState(state)
