@@ -120,9 +120,13 @@ export type {
   ArrayFieldLabelClientProps,
   ArrayFieldLabelServerProps,
   ArrayFieldServerProps,
+  ArrayRowActionsClientProps,
+  ArrayRowActionsServerProps,
 } from './fields/Array.js'
 
 export type {
+  BlockRowActionsClientProps,
+  BlockRowActionsServerProps,
   BlockRowLabelClientProps,
   BlockRowLabelServerProps,
   BlocksFieldClientProps,

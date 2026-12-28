@@ -48,3 +48,17 @@ export type ArrayFieldErrorClientProps = FieldErrorClientProps<ArrayFieldClientW
 
 export type ArrayFieldDiffServerProps = FieldDiffServerProps<ArrayField, ArrayFieldClient>
 export type ArrayFieldDiffClientProps = FieldDiffClientProps<ArrayFieldClient>
+
+type ArrayRowActionsBase = {
+  parentPath: string
+  path: string
+  rowIndex: number
+}
+
+export type ArrayRowActionsClientProps = {
+  close: () => void
+} & ArrayRowActionsBase &
+  ClientFieldBase<ArrayFieldClientWithoutType>
+
+export type ArrayRowActionsServerProps = ArrayRowActionsBase &
+  ServerFieldBase<ArrayField, ArrayFieldClientWithoutType>

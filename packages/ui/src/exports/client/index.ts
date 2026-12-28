@@ -365,6 +365,8 @@ export { RenderFields } from '../../forms/RenderFields/index.js'
 
 export { RowLabel, type RowLabelProps } from '../../forms/RowLabel/index.js'
 export { RowLabelProvider, useRowLabel } from '../../forms/RowLabel/Context/index.js'
+export { RowActionsProvider, useRowActions } from '../../elements/ArrayAction/RowActionsContext.js'
+export type { RowActionsContextValue } from '../../elements/ArrayAction/RowActionsContext.js'
 
 export { FormSubmit } from '../../forms/Submit/index.js'
 export { WatchChildErrors } from '../../forms/WatchChildErrors/index.js'

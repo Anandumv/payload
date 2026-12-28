@@ -26,6 +26,7 @@ type BlocksFieldProps = {
   block: ClientBlock
   blocks: (ClientBlock | string)[] | ClientBlock[]
   copyRow: (rowIndex: number) => void
+  customRowActions?: React.ReactNode
   duplicateRow: (rowIndex: number) => void
   errorCount: number
   fields: ClientField[]
@@ -55,6 +56,7 @@ export const BlockRow: React.FC<BlocksFieldProps> = ({
   block,
   blocks,
   copyRow,
+  customRowActions,
   duplicateRow,
   errorCount,
   fields,
@@ -160,15 +162,18 @@ export const BlockRow: React.FC<BlocksFieldProps> = ({
               blocks={blocks}
               blockType={row.blockType}
               copyRow={copyRow}
+              customRowActions={customRowActions}
               duplicateRow={duplicateRow}
               fields={block.fields}
               hasMaxRows={hasMaxRows}
               isSortable={isSortable}
               labels={labels}
               moveRow={moveRow}
+              parentPath={parentPath}
               pasteData={pasteData}
               pasteRow={pasteRow}
               pasteRowBelow={pasteRowBelow}
+              path={path}
               removeRow={removeRow}
               rowCount={rowCount}
               rowIndex={rowIndex}

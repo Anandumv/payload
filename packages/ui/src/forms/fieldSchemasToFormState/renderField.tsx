@@ -3,8 +3,10 @@ import type {
   ClientField,
   FieldPaths,
   FlattenedBlock,
+  PayloadComponent,
   ServerComponentProps,
 } from 'payload'
+import type { ReactNode } from 'react'
 
 import { getTranslation } from '@payloadcms/translations'
 import { createClientField, MissingEditorProp } from 'payload'
@@ -111,6 +113,56 @@ export const renderField: RenderFieldMethod = ({
     value: 'name' in fieldConfig && data?.[fieldConfig.name],
   }
 
+  const renderRowActions = ({
+    blockType,
+    components,
+    rowIndex,
+    rowPath,
+  }: {
+    blockType?: string
+    components: Array<PayloadComponent | undefined>
+    rowIndex: number
+    rowPath: string
+  }): ReactNode => {
+    const definedComponents = components.filter((component): component is PayloadComponent =>
+      Boolean(component),
+    )
+
+    if (definedComponents.length === 0) {
+      return undefined
+    }
+
+    if (mockRSCs) {
+      return 'Mock'
+    }
+
+    const Component = definedComponents.length === 1 ? definedComponents[0] : definedComponents
+
+    if (!Component) {
+      return undefined
+    }
+
+    return RenderServerComponent({
+      clientProps: {
+        ...clientProps,
+        blockType,
+        parentPath: path,
+        path: rowPath,
+        rowIndex,
+      },
+      Component,
+      importMap: req.payload.importMap,
+      key: `row-actions-${rowIndex}`,
+      serverProps: {
+        ...serverProps,
+        blockType,
+        parentPath: path,
+        path: rowPath,
+        rowIndex,
+      },
+    })
+  }
+
   switch (fieldConfig.type) {
     case 'array': {
       fieldState?.rows?.forEach((row, rowIndex) => {
@@ -147,6 +199,18 @@ export const renderField: RenderFieldMethod = ({
                 },
               })
             : 'Mock'
+        }
+
+        if (fieldConfig.admin?.components && 'RowActions' in fieldConfig.admin.components) {
+          if (!row.customComponents) {
+            row.customComponents = {}
+          }
+
+          row.customComponents.RowActions = renderRowActions({
+            components: [fieldConfig.admin.components.RowActions],
+            rowIndex,
+            rowPath,
+          })
         }
       })
 
@@ -197,6 +261,27 @@ export const renderField: RenderFieldMethod = ({
                 },
               })
             : 'Mock'
+        }
+
+        const fieldHasRowActions =
+          fieldConfig.admin?.components && 'RowActions' in fieldConfig.admin.components
+        const blockHasRowActions =
+          blockConfig?.admin?.components && 'RowActions' in blockConfig.admin.components
+
+        if (fieldHasRowActions || blockHasRowActions) {
+          if (!fieldState.rows[rowIndex]?.customComponents) {
+            fieldState.rows[rowIndex].customComponents = {}
+          }
+
+          fieldState.rows[rowIndex].customComponents.RowActions = renderRowActions({
+            blockType: row.blockType,
+            components: [
+              fieldHasRowActions ? fieldConfig.admin.components.RowActions : undefined,
+              blockHasRowActions ? blockConfig.admin.components.RowActions : undefined,
+            ],
+            rowIndex,
+            rowPath,
+          })
         }
       })
 

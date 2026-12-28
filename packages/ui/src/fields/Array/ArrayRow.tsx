@@ -28,6 +28,7 @@ const baseClass = 'array-field'
 type ArrayRowProps = {
   readonly addRow: (rowIndex: number) => Promise<void> | void
   readonly copyRow: (rowIndex: number) => void
+  readonly CustomRowActions?: React.ReactNode
   readonly CustomRowLabel?: React.ReactNode
   readonly duplicateRow: (rowIndex: number) => void
   readonly errorCount: number
@@ -57,6 +58,7 @@ export const ArrayRow: React.FC<ArrayRowProps> = ({
   addRow,
   attributes,
   copyRow,
+  CustomRowActions,
   CustomRowLabel,
   duplicateRow,
   errorCount,
@@ -126,15 +128,18 @@ export const ArrayRow: React.FC<ArrayRowProps> = ({
             <ArrayAction
               addRow={addRow}
               copyRow={copyRow}
+              customRowActions={CustomRowActions}
               duplicateRow={duplicateRow}
               hasMaxRows={hasMaxRows}
               index={rowIndex}
               isSortable={isSortable}
               label={fallbackLabel}
               moveRow={moveRow}
+              parentPath={parentPath}
               pasteData={pasteData}
               pasteRow={pasteRow}
               pasteRowBelow={pasteRowBelow}
+              path={path}
               removeRow={removeRow}
               rowCount={rowCount}
             />

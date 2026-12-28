@@ -13,38 +13,48 @@ import { useTranslation } from '../../providers/Translation/index.js'
 import { useCanPasteClipboard } from '../ClipboardAction/useCanPasteClipboard.js'
 import { MoreButton } from '../MoreButton/index.js'
 import { Popup, PopupList } from '../Popup/index.js'
+import { RowActionsProvider } from './RowActionsContext.js'
+import { withRowActionClose } from './withRowActionClose.js'
 import './index.css'
 
 const baseClass = 'array-actions'
 
 export type Props = {
   addRow: (current: number, blockType?: string) => Promise<void> | void
+  blockType?: string
   copyRow: (index: number) => void
+  customRowActions?: React.ReactNode
   duplicateRow: (current: number) => void
   hasMaxRows: boolean
   index: number
   isSortable?: boolean
   label: string
   moveRow: (from: number, to: number) => void
+  parentPath: string
   pasteData: ClipboardPasteEligibilityArgs
   pasteRow: (index: number) => void
   pasteRowBelow: (index: number) => void
+  path: string
   removeRow: (index: number) => void
   rowCount: number
 }
 
 export const ArrayAction: React.FC<Props> = ({
   addRow,
+  blockType,
   copyRow,
+  customRowActions,
   duplicateRow,
   hasMaxRows,
   index,
   isSortable,
   label,
   moveRow,
+  parentPath,
   pasteData,
   pasteRow,
   pasteRowBelow,
+  path,
   removeRow,
   rowCount,
 }) => {
@@ -151,6 +161,17 @@ export const ArrayAction: React.FC<Props> = ({
             >
               {t('general:replaceRow')}
             </PopupList.Button>
+            {customRowActions ? (
+              <RowActionsProvider
+                blockType={blockType}
+                close={close}
+                parentPath={parentPath}
+                path={path}
+                rowIndex={index}
+              >
+                {withRowActionClose(customRowActions, close)}
+              </RowActionsProvider>
+            ) : null}
             <PopupList.Button
               className={`${baseClass}__action ${baseClass}__remove`}
               icon={<XIcon size={24} />}
